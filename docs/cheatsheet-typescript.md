@@ -101,6 +101,38 @@ const printTeacher: printTeacherFunction =        // la fonction doit respecter 
 - *Faut-il répéter les types des paramètres ?* Non : avec l'interface, `(a, b) => a + b` est accepté, les types en sont déduits.
 - *Que devient le gabarit de texte en ES5 ?* Une concaténation : `firstName.charAt(0) + ". " + lastName`.
 
+## Classes et interfaces
+
+**En bref.** Une classe est un modèle d'objets : propriétés, constructeur, méthodes. `implements` l'oblige à respecter une interface. Le constructeur se décrit à part, par une signature de construction `new (...)`.
+
+```typescript
+interface StudentConstructor {
+  new (firstName: string, lastName: string): StudentClassInterface; // appelé avec new, renvoie un élève
+}
+interface StudentClassInterface {
+  displayName(): string;                       // méthode exigée, renvoie un texte
+}
+class StudentClass implements StudentClassInterface {
+  firstName: string;                           // propriétés déclarées avec leur type
+  lastName: string;
+  constructor(firstName: string, lastName: string) {
+    this.firstName = firstName;                // this : l'instance en cours
+    this.lastName = lastName;
+  }
+  displayName(): string {
+    return this.firstName;
+  }
+}
+const studentConstructor: StudentConstructor = StudentClass;          // vérifie le constructeur
+const student: StudentClassInterface = new studentConstructor('John', 'Doe'); // crée une instance
+```
+
+**Quand s'en servir.** Pour fabriquer plusieurs objets qui partagent les mêmes méthodes ; l'interface fixe ce que le reste du code peut utiliser.
+
+- *Pourquoi deux interfaces ?* L'interface de classe décrit l'instance (ses méthodes) ; le constructeur n'appartient pas à l'instance, il lui faut sa propre interface avec `new`.
+- *Que se passe-t-il si la classe oublie une méthode ?* Erreur TS2420 : la classe n'implémente pas correctement l'interface.
+- *Que devient une classe en ES5 ?* Une fonction constructeur ; chaque méthode est placée sur son `prototype` et partagée par toutes les instances.
+
 ## TypeScript et le DOM
 
 **En bref.** TypeScript fournit un type pour chaque élément HTML. `createElement('table')` renvoie un `HTMLTableElement`, ce qui donne accès à ses méthodes propres (`insertRow`).
@@ -140,17 +172,21 @@ new ForkTsCheckerWebpackPlugin()       // vérifie les types en parallèle, affi
 | Terme | Définition |
 | --- | --- |
 | Annotation | Type écrit après `:` sur une variable, un paramètre ou un retour |
-| Attribut facultatif | Attribut marqué `?`, qui peut être absent de l'objet |
 | `any` | Type qui désactive toute vérification |
+| Attribut facultatif | Attribut marqué `?`, qui peut être absent de l'objet |
 | Bundler | Outil qui assemble un fichier d'entrée et ses imports en un seul fichier (webpack) |
+| Classe | Modèle d'objets : propriétés, constructeur et méthodes |
 | DOM | Document Object Model : la page HTML vue comme des objets que le code modifie |
 | Gabarit de texte | Texte entre accents graves où `${expression}` insère une valeur |
 | Héritage | Interface enfant qui reprend les attributs de sa parente (`extends`) |
+| `implements` | Engagement d'une classe à respecter une interface |
 | Inférence | Déduction du type à partir de la valeur, sans annotation |
+| Instance | Objet créé à partir d'une classe avec `new` |
 | Interface | Contrat sur la forme d'un objet, effacé à la compilation |
 | Lecture seule | Attribut marqué `readonly`, fixé à la création de l'objet |
 | Loader | Module qui apprend à webpack à traiter un type de fichier (`ts-loader` pour `.ts`) |
 | Signature d'appel | `(paramètres): retour` dans une interface : décrit une fonction |
 | Signature d'index | `[propName: string]: type` : accepte des attributs non déclarés |
+| Signature de construction | `new (paramètres): type` dans une interface : décrit un constructeur |
 | Transpiler | Traduire un langage en un autre de même niveau, ici TypeScript en JavaScript |
 | `void` | Type de retour d'une fonction qui ne renvoie rien |
