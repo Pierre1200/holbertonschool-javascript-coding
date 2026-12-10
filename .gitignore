@@ -5,6 +5,8 @@
 # versionnées pour le correcteur (voir docs/decisions.md)
 /TypeScript/task_*/node_modules/
 !/TypeScript/task_2/node_modules/
+# Cache de compilation écrit par webpack à chaque construction
+/TypeScript/task_2/node_modules/.cache/
 
 # Résultat de la construction webpack
 /TypeScript/task_*/dist/
