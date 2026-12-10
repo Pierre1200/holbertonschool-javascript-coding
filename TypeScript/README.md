@@ -33,8 +33,12 @@ une exception près : `"skipLibCheck": true` dans `tsconfig.json` (motif dans
 Prérequis : `nvm` (gestionnaire de versions de Node).
 
 ```bash
-cd TypeScript/task_0 && nvm use && npm install
+cd TypeScript/task_0 && nvm use && npm ci
 ```
+
+`npm ci` installe exactement les versions de `package-lock.json` sans le
+réécrire : `npm install` le convertirait au format 3, que le npm du correcteur
+ne sait pas lire.
 
 Sur macOS uniquement, retirer ensuite le module qui fait planter le serveur
 de développement :
