@@ -199,6 +199,28 @@ function teachClass(todayClass: Subjects): string {
 - *Pourquoi un seul `if` suffit-il ?* Si la valeur n'est pas `'Math'`, TypeScript sait qu'il ne reste que `'History'`.
 - *Que reste-t-il de `Subjects` dans le JavaScript produit ?* Rien : comme une interface, l'alias n'existe qu'à la compilation.
 
+## Fichiers de déclaration (`.d.ts`)
+
+**En bref.** Un fichier `.d.ts` ne contient que des types, sans code exécutable : il décrit une bibliothèque écrite en JavaScript. Il est ambiant : il décrit du code qui existe ailleurs. Importer `./crud.js` fait lire `crud.d.ts`, placé à côté. La directive triple barre oblique inclut un fichier de déclaration à la compilation.
+
+```typescript
+// crud.d.ts : signatures seules, sans corps
+import { RowID, RowElement } from './interface';
+export function insertRow(row: RowElement): RowID;
+
+// main.ts
+/// <reference path="./crud.d.ts" />           // directive : inclut la déclaration
+import * as CRUD from './crud.js';              // toutes les fonctions, sous le nom CRUD
+const newRowID: RowID = CRUD.insertRow(row);     // appel vérifié par les types de crud.d.ts
+const updatedRow: RowElement = { ...row, age: 23 }; // copie de row, plus age
+```
+
+**Quand s'en servir.** Pour utiliser une bibliothèque JavaScript sans types fournis : on écrit sa déclaration une fois, et chaque appel est ensuite vérifié.
+
+- *Que contient un `.d.ts` après compilation ?* Rien n'est produit : il n'existe que pour la vérification des types.
+- *Pourquoi ESLint signale-t-il la directive ?* C'est l'ancienne méthode ; l'`import` suffit aujourd'hui. On la désactive sur la seule ligne imposée par l'énoncé.
+- *Que fait `{ ...row, age: 23 }` ?* Il crée un nouvel objet avec tous les champs de `row`, plus `age` ; `row` n'est pas modifié.
+
 ## TypeScript et le DOM
 
 **En bref.** TypeScript fournit un type pour chaque élément HTML. `createElement('table')` renvoie un `HTMLTableElement`, ce qui donne accès à ses méthodes propres (`insertRow`).
@@ -243,8 +265,11 @@ new ForkTsCheckerWebpackPlugin()       // vérifie les types en parallèle, affi
 | Attribut facultatif | Attribut marqué `?`, qui peut être absent de l'objet |
 | Bundler | Outil qui assemble un fichier d'entrée et ses imports en un seul fichier (webpack) |
 | Classe | Modèle d'objets : propriétés, constructeur et méthodes |
+| Décomposition | `...objet` : recopie tous les champs d'un objet dans un nouvel objet |
+| Directive triple barre oblique | Commentaire `/// <reference path="..." />` qui inclut un fichier de déclaration |
 | DOM | Document Object Model : la page HTML vue comme des objets que le code modifie |
 | Expression de classe | Classe écrite comme une valeur, à droite d'un `=` |
+| Fichier de déclaration | Fichier `.d.ts` qui ne contient que des types, pour décrire du code JavaScript |
 | Gabarit de texte | Texte entre accents graves où `${expression}` insère une valeur |
 | Héritage | Interface enfant qui reprend les attributs de sa parente (`extends`) |
 | `implements` | Engagement d'une classe à respecter une interface |
