@@ -60,12 +60,12 @@ console.log(createEmployee('$500'));
 // Tâche 6 : fonctions propres à chaque type d'employé
 
 // Prédicat de type : vrai si l'employé est un directeur
-export function isDirector(employee: Director | Teacher): employee is Director {
+export function isDirector(employee: DirectorInterface | TeacherInterface): employee is Director {
   return employee instanceof Director;
 }
 
 // Tâches propres au directeur ou à l'enseignant, selon le type de l'employé
-export function executeWork(employee: Director | Teacher): string {
+export function executeWork(employee: DirectorInterface | TeacherInterface): string {
   if (isDirector(employee)) {
     return employee.workDirectorTasks();
   }
