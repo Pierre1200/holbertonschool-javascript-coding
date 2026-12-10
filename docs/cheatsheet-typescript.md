@@ -103,11 +103,11 @@ const printTeacher: printTeacherFunction =        // la fonction doit respecter 
 
 ## Classes et interfaces
 
-**En bref.** Une classe est un modèle d'objets : propriétés, constructeur, méthodes. `implements` l'oblige à respecter une interface. Le constructeur se décrit à part, par une signature de construction `new (...)`.
+**En bref.** Une classe est un modèle d'objets : propriétés, constructeur, méthodes. `implements` l'oblige à respecter une interface. Le constructeur se décrit à part, par une signature de construction `new(...)`.
 
 ```typescript
 interface StudentConstructor {
-  new (firstName: string, lastName: string): StudentClassInterface; // appelé avec new, renvoie un élève
+  new(firstName: string, lastName: string): StudentClassInterface;  // appelé avec new, renvoie un élève
 }
 interface StudentClassInterface {
   displayName(): string;                       // méthode exigée, renvoie un texte
@@ -187,6 +187,6 @@ new ForkTsCheckerWebpackPlugin()       // vérifie les types en parallèle, affi
 | Loader | Module qui apprend à webpack à traiter un type de fichier (`ts-loader` pour `.ts`) |
 | Signature d'appel | `(paramètres): retour` dans une interface : décrit une fonction |
 | Signature d'index | `[propName: string]: type` : accepte des attributs non déclarés |
-| Signature de construction | `new (paramètres): type` dans une interface : décrit un constructeur |
+| Signature de construction | `new(paramètres): type` dans une interface : décrit un constructeur |
 | Transpiler | Traduire un langage en un autre de même niveau, ici TypeScript en JavaScript |
 | `void` | Type de retour d'une fonction qui ne renvoie rien |
