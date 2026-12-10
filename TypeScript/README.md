@@ -1,0 +1,59 @@
+# TypeScript
+
+Les bases de TypeScript : types de base, interfaces, classes et fonctions,
+manipulation du DOM, types génériques, espaces de noms, fusion de
+déclarations, espace de noms ambiant pour une bibliothèque externe, typage
+nominal.
+
+## Contraintes
+
+- Fichiers transpilés sur Ubuntu 18.04 côté correction.
+- Extension `.ts` dès que possible.
+- Aucun avertissement ni aucune erreur du compilateur TypeScript.
+- Tests exécutés par Jest 24.9.
+- Chaque fichier se termine par un saut de ligne.
+
+## Pile technique
+
+| Élément | Version | Rôle |
+| --- | --- | --- |
+| Node.js | 20.15.1 (par `nvm`, voir `.nvmrc`) | Exécution des outils |
+| TypeScript | 3.9 | Vérification des types et traduction en JavaScript ES5 |
+| webpack | 4, avec `ts-loader` et `fork-ts-checker-webpack-plugin` | Assemblage en `dist/bundle.js` et vérification des types en parallèle |
+| webpack-dev-server | 3 | Serveur local qui reconstruit la page à chaque modification |
+| Jest | 24 | Cadre de test |
+| ESLint | 6, avec `@typescript-eslint` | Analyse statique du code |
+
+Les fichiers de configuration de chaque `task_N/` sont ceux de l'énoncé, à
+une exception près : `"skipLibCheck": true` dans `tsconfig.json` (motif dans
+[`docs/decisions.md`](../docs/decisions.md)).
+
+## Installation
+
+Prérequis : `nvm` (gestionnaire de versions de Node).
+
+```bash
+cd TypeScript/task_0 && nvm use && npm install
+```
+
+Sur macOS uniquement, retirer ensuite le module qui fait planter le serveur
+de développement :
+
+```bash
+rm -rf node_modules/fsevents
+```
+
+## Lancement
+
+```bash
+npm run start-dev
+```
+
+Le terminal doit afficher `No type errors found` et le navigateur s'ouvre sur
+la page.
+
+## Tâches
+
+| Tâche | Fichier | Contenu |
+| --- | --- | --- |
+| 0 | `task_0/js/main.ts` | Interface `Student` et tableau HTML des étudiants |

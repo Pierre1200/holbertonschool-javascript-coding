@@ -1,0 +1,14 @@
+# Variables d'environnement réelles (secrets)
+.env
+
+# Dépendances Node installées par npm
+node_modules/
+
+# Résultat de la construction webpack
+dist/
+
+# Exports binaires des fiches, régénérés depuis leur source Markdown
+docs/*.pdf
+
+# Métadonnées du Finder macOS
+.DS_Store
