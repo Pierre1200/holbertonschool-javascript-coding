@@ -64,3 +64,4 @@ la page.
 | 1 | `task_1/js/main.ts` | Interface `Teacher` : attributs en lecture seule, facultatifs et libres |
 | 2 | `task_1/js/main.ts` | Interface `Directors`, qui étend `Teacher` |
 | 3 | `task_1/js/main.ts` | Fonction `printTeacher` typée par l'interface `printTeacherFunction` |
+| 4 | `task_1/js/main.ts` | Classe `StudentClass`, décrite par une interface de constructeur et une interface de classe |

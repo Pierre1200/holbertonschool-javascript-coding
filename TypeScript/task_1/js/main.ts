@@ -54,3 +54,43 @@ const printTeacher: printTeacherFunction = (firstName: string, lastName: string)
 
 // Affichage du résultat de l'exemple
 console.log(printTeacher('John', 'Doe'));
+
+// Tâche 4 : classe StudentClass, décrite par une interface de constructeur et une interface de classe
+
+// Forme du constructeur : appelé avec new, prénom et nom, renvoie un élève
+interface StudentConstructor {
+  new (firstName: string, lastName: string): StudentClassInterface;
+}
+
+// Forme d'un élève : les deux méthodes publiques
+interface StudentClassInterface {
+  workOnHomework(): string;
+  displayName(): string;
+}
+
+// Classe qui respecte l'interface d'élève
+class StudentClass implements StudentClassInterface {
+  firstName: string;
+  lastName: string;
+
+  constructor(firstName: string, lastName: string) {
+    this.firstName = firstName;
+    this.lastName = lastName;
+  }
+
+  workOnHomework(): string {
+    return 'Currently working';
+  }
+
+  displayName(): string {
+    return this.firstName;
+  }
+}
+
+// Constructeur vérifié par son interface, puis création d'un élève
+const studentConstructor: StudentConstructor = StudentClass;
+const student: StudentClassInterface = new studentConstructor('John', 'Doe');
+
+// Affichage des résultats des deux méthodes
+console.log(student.displayName());
+console.log(student.workOnHomework());
