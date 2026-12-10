@@ -20,3 +20,5 @@ const updatedRow: RowElement = { ...row, age: 23 };
 // Mise à jour puis suppression de la ligne
 CRUD.updateRow(newRowID, updatedRow);
 CRUD.deleteRow(newRowID);
+
+// Directive écrite sans guillemet fermant : /// <reference path="./crud.d.ts />
