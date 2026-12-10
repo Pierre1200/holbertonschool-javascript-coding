@@ -112,7 +112,7 @@ interface StudentConstructor {
 interface StudentClassInterface {
   displayName(): string;                       // méthode exigée, renvoie un texte
 }
-class StudentClass implements StudentClassInterface {
+const StudentClass: StudentConstructor = class StudentClass implements StudentClassInterface {
   firstName: string;                           // propriétés déclarées avec leur type
   lastName: string;
   constructor(firstName: string, lastName: string) {
@@ -122,10 +122,11 @@ class StudentClass implements StudentClassInterface {
   displayName(): string {
     return this.firstName;
   }
-}
-const studentConstructor: StudentConstructor = StudentClass;          // vérifie le constructeur
-const student: StudentClassInterface = new studentConstructor('John', 'Doe'); // crée une instance
+};                                             // expression de classe : se termine par ;
+const student: StudentClassInterface = new StudentClass('John', 'Doe'); // crée une instance
 ```
+
+L'expression de classe (`const … = class …`) crée la classe et la vérifie contre l'interface de constructeur en une seule instruction ; le nom écrit après `class` n'existe qu'à l'intérieur de ses accolades.
 
 **Quand s'en servir.** Pour fabriquer plusieurs objets qui partagent les mêmes méthodes ; l'interface fixe ce que le reste du code peut utiliser.
 
@@ -177,6 +178,7 @@ new ForkTsCheckerWebpackPlugin()       // vérifie les types en parallèle, affi
 | Bundler | Outil qui assemble un fichier d'entrée et ses imports en un seul fichier (webpack) |
 | Classe | Modèle d'objets : propriétés, constructeur et méthodes |
 | DOM | Document Object Model : la page HTML vue comme des objets que le code modifie |
+| Expression de classe | Classe écrite comme une valeur, à droite d'un `=` |
 | Gabarit de texte | Texte entre accents graves où `${expression}` insère une valeur |
 | Héritage | Interface enfant qui reprend les attributs de sa parente (`extends`) |
 | `implements` | Engagement d'une classe à respecter une interface |
