@@ -40,3 +40,17 @@ const director1: Directors = {
 
 // Affichage de l'objet dans la console du navigateur
 console.log(director1);
+
+// Tâche 3 : fonction printTeacher, typée par l'interface printTeacherFunction
+
+// Forme de la fonction : deux textes en entrée, un texte en sortie
+// eslint-disable-next-line @typescript-eslint/class-name-casing
+interface printTeacherFunction {
+  (firstName: string, lastName: string): string;
+}
+
+// Initiale du prénom suivie d'un point, puis nom complet
+const printTeacher: printTeacherFunction = (firstName: string, lastName: string): string => `${firstName.charAt(0)}. ${lastName}`;
+
+// Affichage du résultat de l'exemple
+console.log(printTeacher('John', 'Doe'));
