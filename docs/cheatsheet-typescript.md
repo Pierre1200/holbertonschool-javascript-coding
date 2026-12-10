@@ -48,6 +48,25 @@ const student1: Student = { firstName: 'Ada', age: 36 }; // objet vérifié cont
 - *Que devient l'interface dans le JavaScript produit ?* Rien : `const s: Student = { firstName: 'Ada' }` devient `var s = { firstName: 'Ada' };`.
 - *Interface ou `type` ?* Les deux décrivent un objet. Une interface déclarée deux fois fusionne ses champs ; un `type` déclaré deux fois est une erreur (TS2300).
 
+## Attributs en lecture seule, facultatifs et libres
+
+**En bref.** Dans une interface, `readonly` fige un attribut après la création de l'objet, `?` rend un attribut facultatif, et une signature d'index accepte des attributs non déclarés.
+
+```typescript
+interface Teacher {
+  readonly firstName: string;  // fixé à la création, plus modifiable ensuite
+  fullTimeEmployee: boolean;   // obligatoire et modifiable
+  yearsOfExperience?: number;  // facultatif : peut être absent
+  [key: string]: any;          // tout autre attribut, de n'importe quel type
+}
+```
+
+**Quand s'en servir.** `readonly` pour un identifiant qui ne doit pas changer ; `?` pour une donnée qu'on n'a pas toujours ; la signature d'index pour un objet dont on ne connaît pas toutes les clés à l'avance.
+
+- *Que se passe-t-il si on modifie un attribut `readonly` ?* Erreur de compilation TS2540 ; en JavaScript produit, rien ne l'empêche : la protection n'existe qu'à la compilation.
+- *Obligatoire veut-il dire non modifiable ?* Non : `teacher3.location = 'Paris'` est accepté. Seul `readonly` interdit la modification.
+- *Pourquoi `[key: string]: any` et pas `string` ?* Tous les attributs nommés doivent être compatibles avec le type de l'index : avec `string`, `fullTimeEmployee` (booléen) est refusé (TS2411).
+
 ## TypeScript et le DOM
 
 **En bref.** TypeScript fournit un type pour chaque élément HTML. `createElement('table')` renvoie un `HTMLTableElement`, ce qui donne accès à ses méthodes propres (`insertRow`).
@@ -87,11 +106,14 @@ new ForkTsCheckerWebpackPlugin()       // vérifie les types en parallèle, affi
 | Terme | Définition |
 | --- | --- |
 | Annotation | Type écrit après `:` sur une variable, un paramètre ou un retour |
+| Attribut facultatif | Attribut marqué `?`, qui peut être absent de l'objet |
 | `any` | Type qui désactive toute vérification |
 | Bundler | Outil qui assemble un fichier d'entrée et ses imports en un seul fichier (webpack) |
 | DOM | Document Object Model : la page HTML vue comme des objets que le code modifie |
 | Inférence | Déduction du type à partir de la valeur, sans annotation |
 | Interface | Contrat sur la forme d'un objet, effacé à la compilation |
+| Lecture seule | Attribut marqué `readonly`, fixé à la création de l'objet |
 | Loader | Module qui apprend à webpack à traiter un type de fichier (`ts-loader` pour `.ts`) |
+| Signature d'index | `[key: string]: type` : accepte des attributs non déclarés |
 | Transpiler | Traduire un langage en un autre de même niveau, ici TypeScript en JavaScript |
 | `void` | Type de retour d'une fonction qui ne renvoie rien |
