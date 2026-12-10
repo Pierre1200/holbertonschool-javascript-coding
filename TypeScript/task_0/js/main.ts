@@ -11,7 +11,7 @@ interface Student {
 // Deux étudiants et la liste qui les regroupe
 const student1: Student = { firstName: 'Ada', lastName: 'Lovelace', age: 36, location: 'London' };
 const student2: Student = { firstName: 'Alan', lastName: 'Turing', age: 41, location: 'Manchester' };
-const studentsList: Student[] = [student1, student2];
+const studentsList: Array<Student> = [student1, student2];
 
 // Tableau HTML et son corps, créés en mémoire
 const table: HTMLTableElement = document.createElement('table');
