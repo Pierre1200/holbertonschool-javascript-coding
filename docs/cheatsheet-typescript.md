@@ -67,6 +67,21 @@ interface Teacher {
 - *Obligatoire veut-il dire non modifiable ?* Non : `teacher3.location = 'Paris'` est accepté. Seul `readonly` interdit la modification.
 - *Pourquoi `[propName: string]: any` et pas `string` ?* Tous les attributs nommés doivent être compatibles avec le type de l'index : avec `string`, `fullTimeEmployee` (booléen) est refusé (TS2411).
 
+## Héritage d'interface avec `extends`
+
+**En bref.** `extends` crée une interface qui reprend tous les attributs d'une autre, avec leurs règles (`readonly`, `?`, signature d'index), et en ajoute.
+
+```typescript
+interface Directors extends Teacher {  // tout Teacher, plus ce qui suit
+  numberOfReports: number;             // attribut ajouté, obligatoire
+}
+```
+
+**Quand s'en servir.** Quand un objet est un cas particulier d'un autre : un directeur est un enseignant avec un attribut de plus.
+
+- *Les règles de l'interface parente s'appliquent-elles ?* Oui : un `Directors` sans `location` est refusé (TS2741), et `firstName` reste `readonly` (TS2540).
+- *Un `Directors` peut-il être utilisé comme un `Teacher` ?* Oui : `const asTeacher: Teacher = director1` est accepté, il a tout ce qu'un `Teacher` exige.
+
 ## TypeScript et le DOM
 
 **En bref.** TypeScript fournit un type pour chaque élément HTML. `createElement('table')` renvoie un `HTMLTableElement`, ce qui donne accès à ses méthodes propres (`insertRow`).
@@ -110,6 +125,7 @@ new ForkTsCheckerWebpackPlugin()       // vérifie les types en parallèle, affi
 | `any` | Type qui désactive toute vérification |
 | Bundler | Outil qui assemble un fichier d'entrée et ses imports en un seul fichier (webpack) |
 | DOM | Document Object Model : la page HTML vue comme des objets que le code modifie |
+| Héritage | Interface enfant qui reprend les attributs de sa parente (`extends`) |
 | Inférence | Déduction du type à partir de la valeur, sans annotation |
 | Interface | Contrat sur la forme d'un objet, effacé à la compilation |
 | Lecture seule | Attribut marqué `readonly`, fixé à la création de l'objet |
