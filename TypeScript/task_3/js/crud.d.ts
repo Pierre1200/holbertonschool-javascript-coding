@@ -2,10 +2,10 @@
 import { RowID, RowElement } from './interface';
 
 // Insère une ligne et renvoie son identifiant
-export function insertRow(row: RowElement): RowID;
+export declare function insertRow(row: RowElement): number;
 
 // Supprime la ligne d'identifiant donné
-export function deleteRow(rowId: RowID): void;
+export declare function deleteRow(rowId: RowID): void;
 
 // Met à jour la ligne d'identifiant donné et renvoie cet identifiant
-export function updateRow(rowId: RowID, row: RowElement): RowID;
+export declare function updateRow(rowId: RowID, row: RowElement): number;
