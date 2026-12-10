@@ -69,3 +69,4 @@ la page.
 | 6 | `task_2/js/main.ts` | Prédicat de type `isDirector` et fonction `executeWork` |
 | 7 | `task_2/js/main.ts` | Type littéral de chaîne `Subjects` et fonction `teachClass` |
 | 8 | `task_3/js/interface.ts`, `task_3/js/crud.d.ts`, `task_3/js/main.ts` | Fichier de déclaration de `crud.js`, directive triple barre oblique |
+| 9 | `task_4/js/subjects/*.ts` | Espace de noms `Subjects`, fusion de déclarations de `Teacher`, classes `Cpp`, `React` et `Java` |

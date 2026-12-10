@@ -221,6 +221,39 @@ const updatedRow: RowElement = { ...row, age: 23 }; // copie de row, plus age
 - *Pourquoi ESLint signale-t-il la directive ?* C'est l'ancienne méthode ; l'`import` suffit aujourd'hui. On la désactive sur la seule ligne imposée par l'énoncé.
 - *Que fait `{ ...row, age: 23 }` ?* Il crée un nouvel objet avec tous les champs de `row`, plus `age` ; `row` n'est pas modifié.
 
+## Espaces de noms et fusion de déclarations
+
+**En bref.** `namespace` regroupe des déclarations sous un nom commun ; seuls les éléments `export` sont visibles au-dehors (`Subjects.Cpp`). Un espace de noms peut s'étendre sur plusieurs fichiers, reliés par `/// <reference path="..." />`. Deux interfaces de même nom dans le même espace de noms fusionnent en une seule.
+
+```typescript
+// Teacher.ts
+namespace Subjects {
+  export interface Teacher { firstName: string; lastName: string; }
+}
+
+// Cpp.ts
+/// <reference path="Subject.ts" />            // dépendance entre fichiers
+namespace Subjects {
+  export interface Teacher {                    // fusion : Teacher gagne un attribut
+    experienceTeachingC?: number;
+  }
+  export class Cpp extends Subject {            // Subject fournit teacher et setTeacher
+    getAvailableTeacher(): string {
+      if (!this.teacher.experienceTeachingC) {  // absent ou 0 : pas d'expérience
+        return 'No available teacher';
+      }
+      return `Available Teacher: ${this.teacher.firstName}`;
+    }
+  }
+}
+```
+
+**Quand s'en servir.** Pour organiser du code sans modules (`import`/`export` de fichier), ou pour compléter une interface existante sans la modifier, par exemple celle d'une bibliothèque.
+
+- *Comment `Cpp` connaît-il `experienceTeachingC` ?* Par fusion : toutes les déclarations `Teacher` de `Subjects` n'en forment qu'une.
+- *À quoi sert la directive ici ?* Ces fichiers sont des scripts, pas des modules : elle indique à `tsc` de quel fichier chacun dépend.
+- *Pourquoi `!this.teacher.experienceTeachingC` ?* La condition est vraie si l'attribut est absent ou vaut 0.
+
 ## TypeScript et le DOM
 
 **En bref.** TypeScript fournit un type pour chaque élément HTML. `createElement('table')` renvoie un `HTMLTableElement`, ce qui donne accès à ses méthodes propres (`insertRow`).
@@ -268,8 +301,10 @@ new ForkTsCheckerWebpackPlugin()       // vérifie les types en parallèle, affi
 | Décomposition | `...objet` : recopie tous les champs d'un objet dans un nouvel objet |
 | Directive triple barre oblique | Commentaire `/// <reference path="..." />` qui inclut un fichier de déclaration |
 | DOM | Document Object Model : la page HTML vue comme des objets que le code modifie |
+| Espace de noms | Bloc `namespace` qui regroupe des déclarations sous un nom commun |
 | Expression de classe | Classe écrite comme une valeur, à droite d'un `=` |
 | Fichier de déclaration | Fichier `.d.ts` qui ne contient que des types, pour décrire du code JavaScript |
+| Fusion de déclarations | Réunion automatique de deux déclarations de même nom (deux interfaces) en une seule |
 | Gabarit de texte | Texte entre accents graves où `${expression}` insère une valeur |
 | Héritage | Interface enfant qui reprend les attributs de sa parente (`extends`) |
 | `implements` | Engagement d'une classe à respecter une interface |
@@ -279,6 +314,7 @@ new ForkTsCheckerWebpackPlugin()       // vérifie les types en parallèle, affi
 | Interface | Contrat sur la forme d'un objet, effacé à la compilation |
 | Lecture seule | Attribut marqué `readonly`, fixé à la création de l'objet |
 | Loader | Module qui apprend à webpack à traiter un type de fichier (`ts-loader` pour `.ts`) |
+| Mutateur | Méthode qui modifie un attribut de l'objet (`setTeacher`) |
 | Prédicat de type | Type de retour `param is Type` : si la fonction renvoie `true`, `param` est de ce type |
 | Resserrement | Réduction d'un type union à l'un de ses types après un test (`typeof`, `instanceof`, prédicat) |
 | Signature d'appel | `(paramètres): retour` dans une interface : décrit une fonction |
