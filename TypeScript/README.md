@@ -39,7 +39,9 @@ cd TypeScript/task_0 && nvm use
 ```
 
 Ne pas lancer `npm ci` ni `npm install` sur le Mac : ils réécriraient
-`node_modules/`. Pour le reconstruire, sous Linux avec npm 10 :
+`node_modules/`. Le `.npmrc` de chaque dossier désactive l'audit de
+sécurité et les nouvelles tentatives de téléchargement, qui rendaient
+`npm install` trop lent. Pour le reconstruire, sous Linux avec npm 10 :
 
 ```bash
 rm -rf node_modules && docker run --rm -v "$PWD":/app -w /app node:20 npm ci
