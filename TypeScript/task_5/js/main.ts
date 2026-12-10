@@ -21,3 +21,5 @@ export function sumMajorCredits(subject1: MajorCredits, subject2: MajorCredits):
 export function sumMinorCredits(subject1: MinorCredits, subject2: MinorCredits): MinorCredits {
   return { credits: subject1.credits + subject2.credits, brand: 'minor' };
 }
+
+// Forme commune aux deux interfaces, sans la marque : credit: number
