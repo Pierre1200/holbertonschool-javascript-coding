@@ -21,3 +21,22 @@ const teacher3: Teacher = {
 
 // Affichage de l'objet dans la console du navigateur
 console.log(teacher3);
+
+// Tâche 2 : interface Directors, qui étend Teacher avec un nombre de subordonnés
+
+// Forme d'un directeur : tous les attributs de Teacher, plus numberOfReports
+interface Directors extends Teacher {
+  numberOfReports: number;
+}
+
+// Directeur de l'exemple
+const director1: Directors = {
+  firstName: 'John',
+  lastName: 'Doe',
+  location: 'London',
+  fullTimeEmployee: true,
+  numberOfReports: 17,
+};
+
+// Affichage de l'objet dans la console du navigateur
+console.log(director1);

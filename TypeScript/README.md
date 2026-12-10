@@ -58,3 +58,4 @@ la page.
 | --- | --- | --- |
 | 0 | `task_0/js/main.ts` | Interface `Student` et tableau HTML des étudiants |
 | 1 | `task_1/js/main.ts` | Interface `Teacher` : attributs en lecture seule, facultatifs et libres |
+| 2 | `task_1/js/main.ts` | Interface `Directors`, qui étend `Teacher` |
