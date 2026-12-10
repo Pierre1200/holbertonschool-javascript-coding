@@ -5,8 +5,7 @@
 | Commande | Effet |
 | --- | --- |
 | `nvm use` | Bascule le terminal sur Node 20.15.1 (lit `TypeScript/.nvmrc`) |
-| `npm ci` | Installe dans `node_modules/` les versions exactes de `package-lock.json`, sans le modifier |
-| `rm -rf node_modules/fsevents` | Sur macOS, retire le module qui fait planter le serveur de développement |
+| `docker run --rm -v "$PWD":/app -w /app node:20 npm ci` | Reconstruit `node_modules/` sous Linux, aux versions exactes de `package-lock.json` |
 | `npm run start-dev` | Serveur de développement : construit, vérifie les types, ouvre la page |
 | `npm run build` | Construit `dist/bundle.js` et `dist/index.html` une fois |
 | `npx eslint js/main.ts` | Analyse le fichier avec les règles de `.eslintrc.js` |

@@ -30,21 +30,19 @@ une exception près : `"skipLibCheck": true` dans `tsconfig.json` (motif dans
 
 ## Installation
 
-Prérequis : `nvm` (gestionnaire de versions de Node).
+Prérequis : `nvm` (gestionnaire de versions de Node). Les dépendances sont
+versionnées dans `node_modules/` de chaque dossier de tâche : rien à
+installer.
 
 ```bash
-cd TypeScript/task_0 && nvm use && npm ci
+cd TypeScript/task_0 && nvm use
 ```
 
-`npm ci` installe exactement les versions de `package-lock.json` sans le
-réécrire : `npm install` le convertirait au format 3, que le npm du correcteur
-ne sait pas lire.
-
-Sur macOS uniquement, retirer ensuite le module qui fait planter le serveur
-de développement :
+Ne pas lancer `npm ci` ni `npm install` sur le Mac : ils réécriraient
+`node_modules/`. Pour le reconstruire, sous Linux avec npm 10 :
 
 ```bash
-rm -rf node_modules/fsevents
+rm -rf node_modules && docker run --rm -v "$PWD":/app -w /app node:20 npm ci
 ```
 
 ## Lancement

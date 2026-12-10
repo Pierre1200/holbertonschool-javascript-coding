@@ -1,8 +1,8 @@
 # Variables d'environnement réelles (secrets)
 .env
 
-# Dépendances Node installées par npm
-/TypeScript/task_*/node_modules/
+# Cache écrit par webpack dans les dépendances versionnées, à chaque construction
+/TypeScript/task_*/node_modules/.cache/
 
 # Résultat de la construction webpack
 /TypeScript/task_*/dist/
