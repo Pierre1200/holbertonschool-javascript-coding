@@ -254,6 +254,7 @@ namespace Subjects {
 - *Comment `Cpp` connaît-il `experienceTeachingC` ?* Par fusion : toutes les déclarations `Teacher` de `Subjects` n'en forment qu'une.
 - *À quoi sert la directive ici ?* Ces fichiers sont des scripts, pas des modules : elle indique à `tsc` de quel fichier chacun dépend.
 - *Pourquoi `!this.teacher.experienceTeachingC` ?* La condition est vraie si l'attribut est absent ou vaut 0.
+- *Comment utiliser l'espace de noms depuis `main.ts` ?* Directives `/// <reference …>` vers ses fichiers, puis le préfixe : `new Subjects.Cpp()`, type `Subjects.Teacher`.
 
 ## TypeScript et le DOM
 
