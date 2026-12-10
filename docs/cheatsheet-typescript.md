@@ -57,7 +57,7 @@ interface Teacher {
   readonly firstName: string;  // fixé à la création, plus modifiable ensuite
   fullTimeEmployee: boolean;   // obligatoire et modifiable
   yearsOfExperience?: number;  // facultatif : peut être absent
-  [key: string]: any;          // tout autre attribut, de n'importe quel type
+  [propName: string]: any;     // tout autre attribut, de n'importe quel type
 }
 ```
 
@@ -65,7 +65,7 @@ interface Teacher {
 
 - *Que se passe-t-il si on modifie un attribut `readonly` ?* Erreur de compilation TS2540 ; en JavaScript produit, rien ne l'empêche : la protection n'existe qu'à la compilation.
 - *Obligatoire veut-il dire non modifiable ?* Non : `teacher3.location = 'Paris'` est accepté. Seul `readonly` interdit la modification.
-- *Pourquoi `[key: string]: any` et pas `string` ?* Tous les attributs nommés doivent être compatibles avec le type de l'index : avec `string`, `fullTimeEmployee` (booléen) est refusé (TS2411).
+- *Pourquoi `[propName: string]: any` et pas `string` ?* Tous les attributs nommés doivent être compatibles avec le type de l'index : avec `string`, `fullTimeEmployee` (booléen) est refusé (TS2411).
 
 ## TypeScript et le DOM
 
@@ -114,6 +114,6 @@ new ForkTsCheckerWebpackPlugin()       // vérifie les types en parallèle, affi
 | Interface | Contrat sur la forme d'un objet, effacé à la compilation |
 | Lecture seule | Attribut marqué `readonly`, fixé à la création de l'objet |
 | Loader | Module qui apprend à webpack à traiter un type de fichier (`ts-loader` pour `.ts`) |
-| Signature d'index | `[key: string]: type` : accepte des attributs non déclarés |
+| Signature d'index | `[propName: string]: type` : accepte des attributs non déclarés |
 | Transpiler | Traduire un langage en un autre de même niveau, ici TypeScript en JavaScript |
 | `void` | Type de retour d'une fonction qui ne renvoie rien |
