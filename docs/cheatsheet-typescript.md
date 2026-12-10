@@ -9,11 +9,87 @@
 | `rm -rf node_modules/fsevents` | Sur macOS, retire le module qui fait planter le serveur de développement |
 | `npm run start-dev` | Serveur de développement : construit, vérifie les types, ouvre la page |
 | `npm run build` | Construit `dist/bundle.js` et `dist/index.html` une fois |
+| `npx eslint js/main.ts` | Analyse le fichier avec les règles de `.eslintrc.js` |
+
+## Types de base et annotations
+
+**En bref.** Une annotation `nom: type` fixe le type d'une variable, d'un paramètre ou d'un retour. Sans annotation, TypeScript déduit le type de la valeur (inférence). Le compilateur refuse toute valeur du mauvais type.
+
+```typescript
+const studentsList: Student[] = [student1, student2]; // tableau de Student
+(student: Student): void => { ... }                   // paramètre typé, ne renvoie rien
+```
+
+Types de base : `string`, `number`, `boolean`, `void` (aucun retour), `any` (aucune vérification), `null`, `undefined`.
+
+**Quand s'en servir.** Partout où l'énoncé le demande, et toujours pour les paramètres de fonction : avec `noImplicitAny`, un paramètre sans type est une erreur.
+
+- *Annotation et inférence, quelle différence ?* L'inférence déduit le type de la première valeur : `let count = 3` est un `number`, et `count = 'trois'` est refusé (TS2322). L'annotation l'écrit explicitement.
+- *Que fait `noImplicitAny` ?* Il interdit le type `any` deviné en silence : `function double(n)` est refusé (TS7006) tant que `n` n'a pas de type.
+- *Pourquoi éviter `any` ?* Il désactive toute vérification sur la variable : on perd l'intérêt de TypeScript.
+
+## Interfaces
+
+**En bref.** Une interface décrit la forme d'un objet : noms et types de ses propriétés. Elle n'existe qu'à la compilation et ne produit aucun JavaScript.
+
+```typescript
+interface Student {         // contrat de forme
+  firstName: string;        // propriété obligatoire de type texte
+  age: number;              // propriété obligatoire de type nombre
+}
+const student1: Student = { firstName: 'Ada', age: 36 }; // objet vérifié contre le contrat
+```
+
+**Quand s'en servir.** Dès qu'un objet de même forme est créé plusieurs fois ou passé à une fonction.
+
+- *Que se passe-t-il si un champ manque ou est en trop ?* Erreur dans les deux cas : propriété manquante (TS2741), propriété inconnue dans un objet littéral (TS2322).
+- *Que devient l'interface dans le JavaScript produit ?* Rien : `const s: Student = { firstName: 'Ada' }` devient `var s = { firstName: 'Ada' };`.
+- *Interface ou `type` ?* Les deux décrivent un objet. Une interface déclarée deux fois fusionne ses champs ; un `type` déclaré deux fois est une erreur (TS2300).
+
+## TypeScript et le DOM
+
+**En bref.** TypeScript fournit un type pour chaque élément HTML. `createElement('table')` renvoie un `HTMLTableElement`, ce qui donne accès à ses méthodes propres (`insertRow`).
+
+```typescript
+const table: HTMLTableElement = document.createElement('table');     // élément <table> en mémoire
+const row: HTMLTableRowElement = tbody.insertRow();                  // ajoute un <tr> et le renvoie
+const nameCell: HTMLTableCellElement = row.insertCell();             // ajoute un <td> et le renvoie
+nameCell.textContent = student.firstName;                            // texte brut, jamais interprété en HTML
+document.body.appendChild(table);                                    // insère le tableau dans la page
+```
+
+**Quand s'en servir.** Pour construire une page en JavaScript sans bibliothèque (« Vanilla JavaScript »).
+
+- *D'où viennent les types `HTMLTableElement` et suivants ?* De la bibliothèque `dom` livrée avec TypeScript, chargée par défaut pour une cible `es5`.
+- *Pourquoi `textContent` plutôt que `innerHTML` ?* `innerHTML` interprète le texte comme du HTML : une donnée contenant une balise `<script>` pourrait s'exécuter.
+- *Comment typer un élément récupéré par `getElementById` ?* Par une assertion : `document.getElementById('name') as HTMLInputElement`.
+
+## Construction avec webpack
+
+**En bref.** webpack part de `js/main.ts`, le fait traduire par `ts-loader`, et produit `dist/bundle.js` et `dist/index.html`. La vérification des types tourne à part, dans `fork-ts-checker-webpack-plugin`.
+
+```javascript
+entry: "./js/main.ts",                 // point de départ
+loader: 'ts-loader',                   // traduit .ts en JavaScript
+options: { transpileOnly: true }       // traduit sans vérifier : plus rapide
+new ForkTsCheckerWebpackPlugin()       // vérifie les types en parallèle, affiche "No type errors found"
+```
+
+**Quand s'en servir.** À chaque tâche : `npm run start-dev` pendant le travail, `npm run build` pour produire les fichiers.
+
+- *Pourquoi séparer traduction et vérification ?* La traduction seule est rapide ; la page se recharge sans attendre la vérification, qui s'affiche ensuite au terminal.
+- *Que contient `dist/` ?* `bundle.js` (tout le code, traduit en ES5) et `index.html`, généré pour charger ce script.
 
 ## Glossaire
 
 | Terme | Définition |
 | --- | --- |
-| Transpiler | Traduire un langage en un autre de même niveau, ici TypeScript en JavaScript |
+| Annotation | Type écrit après `:` sur une variable, un paramètre ou un retour |
+| `any` | Type qui désactive toute vérification |
 | Bundler | Outil qui assemble un fichier d'entrée et ses imports en un seul fichier (webpack) |
 | DOM | Document Object Model : la page HTML vue comme des objets que le code modifie |
+| Inférence | Déduction du type à partir de la valeur, sans annotation |
+| Interface | Contrat sur la forme d'un objet, effacé à la compilation |
+| Loader | Module qui apprend à webpack à traiter un type de fichier (`ts-loader` pour `.ts`) |
+| Transpiler | Traduire un langage en un autre de même niveau, ici TypeScript en JavaScript |
+| `void` | Type de retour d'une fonction qui ne renvoie rien |
