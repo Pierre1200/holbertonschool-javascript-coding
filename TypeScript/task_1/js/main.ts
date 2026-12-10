@@ -68,8 +68,8 @@ interface StudentClassInterface {
   displayName(): string;
 }
 
-// Classe qui respecte l'interface d'élève
-class StudentClass implements StudentClassInterface {
+// Classe rangée dans une constante typée par l'interface de constructeur
+const StudentClass: StudentConstructor = class StudentClass implements StudentClassInterface {
   firstName: string;
   lastName: string;
 
@@ -85,11 +85,10 @@ class StudentClass implements StudentClassInterface {
   displayName(): string {
     return this.firstName;
   }
-}
+};
 
-// Constructeur vérifié par son interface, puis création d'un élève
-const studentConstructor: StudentConstructor = StudentClass;
-const student: StudentClassInterface = new studentConstructor('John', 'Doe');
+// Création d'un élève
+const student: StudentClassInterface = new StudentClass('John', 'Doe');
 
 // Affichage des résultats des deux méthodes
 console.log(student.displayName());
