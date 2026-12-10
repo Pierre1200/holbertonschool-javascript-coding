@@ -82,6 +82,25 @@ interface Directors extends Teacher {  // tout Teacher, plus ce qui suit
 - *Les règles de l'interface parente s'appliquent-elles ?* Oui : un `Directors` sans `location` est refusé (TS2741), et `firstName` reste `readonly` (TS2540).
 - *Un `Directors` peut-il être utilisé comme un `Teacher` ?* Oui : `const asTeacher: Teacher = director1` est accepté, il a tout ce qu'un `Teacher` exige.
 
+## Typer une fonction
+
+**En bref.** Une fonction se type par ses paramètres et son retour. Une interface peut décrire une fonction grâce à une signature d'appel : paramètres entre parenthèses, type de retour après `:`.
+
+```typescript
+interface printTeacherFunction {
+  (firstName: string, lastName: string): string;  // signature d'appel : deux textes, renvoie un texte
+}
+const printTeacher: printTeacherFunction =        // la fonction doit respecter l'interface
+  (firstName: string, lastName: string): string =>
+    `${firstName.charAt(0)}. ${lastName}`;        // gabarit de texte : "J. Doe"
+```
+
+**Quand s'en servir.** Quand plusieurs fonctions doivent avoir la même forme, ou qu'une fonction est passée en paramètre à une autre.
+
+- *Que vérifie TypeScript à l'appel ?* Le nombre et le type des arguments : `printTeacher('John')` est refusé (TS2554), `printTeacher('John', 1)` aussi (TS2345).
+- *Faut-il répéter les types des paramètres ?* Non : avec l'interface, `(a, b) => a + b` est accepté, les types en sont déduits.
+- *Que devient le gabarit de texte en ES5 ?* Une concaténation : `firstName.charAt(0) + ". " + lastName`.
+
 ## TypeScript et le DOM
 
 **En bref.** TypeScript fournit un type pour chaque élément HTML. `createElement('table')` renvoie un `HTMLTableElement`, ce qui donne accès à ses méthodes propres (`insertRow`).
@@ -125,11 +144,13 @@ new ForkTsCheckerWebpackPlugin()       // vérifie les types en parallèle, affi
 | `any` | Type qui désactive toute vérification |
 | Bundler | Outil qui assemble un fichier d'entrée et ses imports en un seul fichier (webpack) |
 | DOM | Document Object Model : la page HTML vue comme des objets que le code modifie |
+| Gabarit de texte | Texte entre accents graves où `${expression}` insère une valeur |
 | Héritage | Interface enfant qui reprend les attributs de sa parente (`extends`) |
 | Inférence | Déduction du type à partir de la valeur, sans annotation |
 | Interface | Contrat sur la forme d'un objet, effacé à la compilation |
 | Lecture seule | Attribut marqué `readonly`, fixé à la création de l'objet |
 | Loader | Module qui apprend à webpack à traiter un type de fichier (`ts-loader` pour `.ts`) |
+| Signature d'appel | `(paramètres): retour` dans une interface : décrit une fonction |
 | Signature d'index | `[propName: string]: type` : accepte des attributs non déclarés |
 | Transpiler | Traduire un langage en un autre de même niveau, ici TypeScript en JavaScript |
 | `void` | Type de retour d'une fonction qui ne renvoie rien |
