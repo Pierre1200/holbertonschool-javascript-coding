@@ -74,3 +74,20 @@ export function executeWork(employee: DirectorInterface | TeacherInterface): str
 // Résultats de l'exemple
 executeWork(createEmployee(200));
 executeWork(createEmployee(1000));
+
+// Tâche 7 : type littéral de chaîne Subjects et fonction teachClass
+
+// Seules les valeurs 'Math' et 'History' sont acceptées
+export type Subjects = 'Math' | 'History';
+
+// Cours donné selon la matière du jour
+export function teachClass(todayClass: Subjects): string {
+  if (todayClass === 'Math') {
+    return 'Teaching Math';
+  }
+  return 'Teaching History';
+}
+
+// Résultats de l'exemple
+console.log(teachClass('Math'));
+console.log(teachClass('History'));
