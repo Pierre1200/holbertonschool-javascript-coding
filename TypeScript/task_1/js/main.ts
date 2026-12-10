@@ -7,7 +7,7 @@ interface Teacher {
   fullTimeEmployee: boolean;
   yearsOfExperience?: number;
   location: string;
-  [key: string]: any;
+  [propName: string]: any;
 }
 
 // Enseignant de l'exemple, avec un attribut supplémentaire
