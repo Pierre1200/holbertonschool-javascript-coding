@@ -16,9 +16,11 @@
 **En bref.** Une annotation `nom: type` fixe le type d'une variable, d'un paramètre ou d'un retour. Sans annotation, TypeScript déduit le type de la valeur (inférence). Le compilateur refuse toute valeur du mauvais type.
 
 ```typescript
-const studentsList: Student[] = [student1, student2]; // tableau de Student
-(student: Student): void => { ... }                   // paramètre typé, ne renvoie rien
+const studentsList: Array<Student> = [student1, student2]; // tableau de Student, forme générique
+(student: Student): void => { ... }                        // paramètre typé, ne renvoie rien
 ```
+
+`Array<Student>` et `Student[]` désignent le même type.
 
 Types de base : `string`, `number`, `boolean`, `void` (aucun retour), `any` (aucune vérification), `null`, `undefined`.
 
