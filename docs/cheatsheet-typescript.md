@@ -134,6 +134,25 @@ L'expression de classe (`const … = class …`) crée la classe et la vérifie 
 - *Que se passe-t-il si la classe oublie une méthode ?* Erreur TS2420 : la classe n'implémente pas correctement l'interface.
 - *Que devient une classe en ES5 ?* Une fonction constructeur ; chaque méthode est placée sur son `prototype` et partagée par toutes les instances.
 
+## Types union et `typeof`
+
+**En bref.** `A | B` accepte une valeur de type A ou de type B. Sur une valeur de type union, seuls les membres communs aux deux types sont utilisables. `typeof` donne le type d'une valeur à l'exécution (`'number'`, `'string'`…).
+
+```typescript
+function createEmployee(salary: number | string): Director | Teacher { // union en entrée et en sortie
+  if (typeof salary === 'number' && salary < 500) {                     // nombre ET inférieur à 500
+    return new Teacher();
+  }
+  return new Director();                                                // texte, ou nombre >= 500
+}
+```
+
+**Quand s'en servir.** Quand une donnée peut légitimement avoir plusieurs formes (un salaire en nombre ou en texte), ou qu'une fonction peut renvoyer plusieurs types d'objets.
+
+- *Que peut-on appeler sur un `Director | Teacher` ?* Seulement les méthodes communes : `workFromHome()` passe, `workDirectorTasks()` est refusé (TS2339).
+- *Pourquoi tester `typeof` avant `< 500` ?* JavaScript convertit un texte en nombre pour comparer : `'200' < 500` vaut `true`, alors qu'un salaire en texte doit donner un `Director`.
+- *Que se passe-t-il avec un argument d'un autre type ?* Refusé : `createEmployee(true)` donne TS2345.
+
 ## TypeScript et le DOM
 
 **En bref.** TypeScript fournit un type pour chaque élément HTML. `createElement('table')` renvoie un `HTMLTableElement`, ce qui donne accès à ses méthodes propres (`insertRow`).
@@ -191,4 +210,6 @@ new ForkTsCheckerWebpackPlugin()       // vérifie les types en parallèle, affi
 | Signature d'index | `[propName: string]: type` : accepte des attributs non déclarés |
 | Signature de construction | `new(paramètres): type` dans une interface : décrit un constructeur |
 | Transpiler | Traduire un langage en un autre de même niveau, ici TypeScript en JavaScript |
+| Type union | Type qui accepte l'un ou l'autre de plusieurs types, séparés par une barre verticale |
+| `typeof` | Opérateur qui renvoie le type d'une valeur à l'exécution, sous forme de texte |
 | `void` | Type de retour d'une fonction qui ne renvoie rien |
