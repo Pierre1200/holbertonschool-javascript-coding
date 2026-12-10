@@ -59,7 +59,7 @@ console.log(printTeacher('John', 'Doe'));
 
 // Forme du constructeur : appelé avec new, prénom et nom, renvoie un élève
 interface StudentConstructor {
-  new (firstName: string, lastName: string): StudentClassInterface;
+  new(firstName: string, lastName: string): StudentClassInterface;
 }
 
 // Forme d'un élève : les deux méthodes publiques
