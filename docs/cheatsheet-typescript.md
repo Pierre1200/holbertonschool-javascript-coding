@@ -178,6 +178,27 @@ function executeWork(employee: DirectorInterface | TeacherInterface): string { /
 - *Pourquoi afficher et renvoyer ?* L'exemple de l'énoncé appelle `executeWork(...)` sans `console.log` et montre un affichage : la fonction affiche elle-même, et renvoie aussi la valeur pour qu'on puisse la tester.
 - *Quelle différence entre `typeof` et `instanceof` ?* `typeof` donne le type primitif (`'number'`, `'string'`) ; `instanceof` teste la classe d'un objet.
 
+## Types littéraux de chaîne
+
+**En bref.** Un type littéral n'accepte qu'une valeur précise (`'Math'`). Réunis par une union, ils forment une liste fermée de valeurs permises. `type` donne un nom (un alias) à ce type ; il est effacé à la compilation.
+
+```typescript
+type Subjects = 'Math' | 'History';                 // seules ces deux valeurs sont permises
+
+function teachClass(todayClass: Subjects): string {
+  if (todayClass === 'Math') {
+    return 'Teaching Math';
+  }
+  return 'Teaching History';                        // seule valeur restante
+}
+```
+
+**Quand s'en servir.** Quand une donnée ne peut prendre qu'un petit nombre de valeurs connues (matières, statuts, directions) : une faute de frappe devient une erreur de compilation.
+
+- *Que se passe-t-il avec `teachClass('English')` ?* Refusé à la compilation : TS2345, `'English'` n'appartient pas à `Subjects`.
+- *Pourquoi un seul `if` suffit-il ?* Si la valeur n'est pas `'Math'`, TypeScript sait qu'il ne reste que `'History'`.
+- *Que reste-t-il de `Subjects` dans le JavaScript produit ?* Rien : comme une interface, l'alias n'existe qu'à la compilation.
+
 ## TypeScript et le DOM
 
 **En bref.** TypeScript fournit un type pour chaque élément HTML. `createElement('table')` renvoie un `HTMLTableElement`, ce qui donne accès à ses méthodes propres (`insertRow`).
@@ -216,6 +237,7 @@ new ForkTsCheckerWebpackPlugin()       // vérifie les types en parallèle, affi
 
 | Terme | Définition |
 | --- | --- |
+| Alias de type | Nom donné à un type avec `type`, effacé à la compilation |
 | Annotation | Type écrit après `:` sur une variable, un paramètre ou un retour |
 | `any` | Type qui désactive toute vérification |
 | Attribut facultatif | Attribut marqué `?`, qui peut être absent de l'objet |
@@ -238,6 +260,7 @@ new ForkTsCheckerWebpackPlugin()       // vérifie les types en parallèle, affi
 | Signature d'index | `[propName: string]: type` : accepte des attributs non déclarés |
 | Signature de construction | `new(paramètres): type` dans une interface : décrit un constructeur |
 | Transpiler | Traduire un langage en un autre de même niveau, ici TypeScript en JavaScript |
+| Type littéral | Type qui n'accepte qu'une valeur précise, comme `'Math'` |
 | Type union | Type qui accepte l'un ou l'autre de plusieurs types, séparés par une barre verticale |
 | `typeof` | Opérateur qui renvoie le type d'une valeur à l'exécution, sous forme de texte |
 | `void` | Type de retour d'une fonction qui ne renvoie rien |

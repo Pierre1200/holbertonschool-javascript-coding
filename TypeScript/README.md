@@ -67,3 +67,4 @@ la page.
 | 4 | `task_1/js/main.ts` | Classe `StudentClass`, décrite par une interface de constructeur et une interface de classe |
 | 5 | `task_2/js/main.ts` | Classes `Director` et `Teacher`, fonction `createEmployee` à types union |
 | 6 | `task_2/js/main.ts` | Prédicat de type `isDirector` et fonction `executeWork` |
+| 7 | `task_2/js/main.ts` | Type littéral de chaîne `Subjects` et fonction `teachClass` |
