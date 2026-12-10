@@ -64,14 +64,13 @@ export function isDirector(employee: DirectorInterface | TeacherInterface): empl
   return employee instanceof Director;
 }
 
-// Tâches propres au directeur ou à l'enseignant, selon le type de l'employé
+// Tâches propres au directeur ou à l'enseignant : affichées puis renvoyées
 export function executeWork(employee: DirectorInterface | TeacherInterface): string {
-  if (isDirector(employee)) {
-    return employee.workDirectorTasks();
-  }
-  return employee.workTeacherTasks();
+  const result = isDirector(employee) ? employee.workDirectorTasks() : employee.workTeacherTasks();
+  console.log(result);
+  return result;
 }
 
 // Résultats de l'exemple
-console.log(executeWork(createEmployee(200)));
-console.log(executeWork(createEmployee(1000)));
+executeWork(createEmployee(200));
+executeWork(createEmployee(1000));
