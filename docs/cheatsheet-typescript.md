@@ -162,10 +162,11 @@ function isDirector(employee: DirectorInterface | TeacherInterface): employee is
 }
 
 function executeWork(employee: DirectorInterface | TeacherInterface): string { // interfaces en paramètre
-  if (isDirector(employee)) {
-    return employee.workDirectorTasks(); // ici, employee est un Director
-  }
-  return employee.workTeacherTasks();    // ici, il ne reste que TeacherInterface
+  const result = isDirector(employee)
+    ? employee.workDirectorTasks()  // branche vraie : employee est un Director
+    : employee.workTeacherTasks();  // branche fausse : il ne reste que TeacherInterface
+  console.log(result);              // l'énoncé attend un affichage
+  return result;                    // et les tests, une valeur de retour
 }
 ```
 
@@ -174,6 +175,7 @@ function executeWork(employee: DirectorInterface | TeacherInterface): string { /
 - *Pourquoi pas un simple `boolean` en retour ?* TypeScript ne resserre pas le type : `workDirectorTasks()` reste refusé sur `Director | Teacher` (TS2339).
 - *Que vaut `isDirector(...)` à l'exécution ?* Un simple `true` ou `false` : le prédicat n'existe qu'à la compilation.
 - *Pourquoi le `else` connaît-il `workTeacherTasks()` ?* Le typage est structurel : `DirectorInterface` a les mêmes méthodes que `Director`, donc un `false` l'écarte aussi et il ne reste que `TeacherInterface`.
+- *Pourquoi afficher et renvoyer ?* L'exemple de l'énoncé appelle `executeWork(...)` sans `console.log` et montre un affichage : la fonction affiche elle-même, et renvoie aussi la valeur pour qu'on puisse la tester.
 - *Quelle différence entre `typeof` et `instanceof` ?* `typeof` donne le type primitif (`'number'`, `'string'`) ; `instanceof` teste la classe d'un objet.
 
 ## TypeScript et le DOM
