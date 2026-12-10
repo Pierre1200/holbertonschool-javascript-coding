@@ -228,7 +228,8 @@ const updatedRow: RowElement = { ...row, age: 23 }; // copie de row, plus age
 ```typescript
 // Teacher.ts
 namespace Subjects {
-  export interface Teacher { firstName: string; lastName: string; }
+  export interface TeacherInterface { firstName: string; lastName: string; }
+  export interface Teacher extends TeacherInterface {} // complété par fusion
 }
 
 // Cpp.ts
