@@ -206,7 +206,7 @@ function teachClass(todayClass: Subjects): string {
 ```typescript
 // crud.d.ts : signatures seules, sans corps
 import { RowID, RowElement } from './interface';
-export function insertRow(row: RowElement): RowID;
+export declare function insertRow(row: RowElement): number; // declare : forme seule, code ailleurs
 
 // main.ts
 /// <reference path="./crud.d.ts" />           // directive : inclut la déclaration
