@@ -66,3 +66,4 @@ la page.
 | 3 | `task_1/js/main.ts` | Fonction `printTeacher` typée par l'interface `printTeacherFunction` |
 | 4 | `task_1/js/main.ts` | Classe `StudentClass`, décrite par une interface de constructeur et une interface de classe |
 | 5 | `task_2/js/main.ts` | Classes `Director` et `Teacher`, fonction `createEmployee` à types union |
+| 6 | `task_2/js/main.ts` | Prédicat de type `isDirector` et fonction `executeWork` |

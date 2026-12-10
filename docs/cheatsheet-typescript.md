@@ -153,6 +153,29 @@ function createEmployee(salary: number | string): Director | Teacher { // union 
 - *Pourquoi tester `typeof` avant `< 500` ?* JavaScript convertit un texte en nombre pour comparer : `'200' < 500` vaut `true`, alors qu'un salaire en texte doit donner un `Director`.
 - *Que se passe-t-il avec un argument d'un autre type ?* Refusé : `createEmployee(true)` donne TS2345.
 
+## Prédicats de type
+
+**En bref.** Un prédicat de type est un type de retour de la forme `param is Type`. La fonction renvoie un booléen, et si elle renvoie `true`, TypeScript considère que `param` est de ce type : il resserre l'union. `instanceof` vérifie à l'exécution qu'un objet a été créé par une classe.
+
+```typescript
+function isDirector(employee: Director | Teacher): employee is Director { // prédicat à la place de boolean
+  return employee instanceof Director;                                   // test réel à l'exécution
+}
+
+function executeWork(employee: Director | Teacher): string {
+  if (isDirector(employee)) {
+    return employee.workDirectorTasks(); // ici, employee est un Director
+  }
+  return employee.workTeacherTasks();    // ici, il ne reste que Teacher
+}
+```
+
+**Quand s'en servir.** Pour appeler une méthode propre à l'un des types d'une union, en regroupant le test dans une fonction réutilisable.
+
+- *Pourquoi pas un simple `boolean` en retour ?* TypeScript ne resserre pas le type : `workDirectorTasks()` reste refusé sur `Director | Teacher` (TS2339).
+- *Que vaut `isDirector(...)` à l'exécution ?* Un simple `true` ou `false` : le prédicat n'existe qu'à la compilation.
+- *Quelle différence entre `typeof` et `instanceof` ?* `typeof` donne le type primitif (`'number'`, `'string'`) ; `instanceof` teste la classe d'un objet.
+
 ## TypeScript et le DOM
 
 **En bref.** TypeScript fournit un type pour chaque élément HTML. `createElement('table')` renvoie un `HTMLTableElement`, ce qui donne accès à ses méthodes propres (`insertRow`).
@@ -203,9 +226,12 @@ new ForkTsCheckerWebpackPlugin()       // vérifie les types en parallèle, affi
 | `implements` | Engagement d'une classe à respecter une interface |
 | Inférence | Déduction du type à partir de la valeur, sans annotation |
 | Instance | Objet créé à partir d'une classe avec `new` |
+| `instanceof` | Opérateur qui vérifie à l'exécution qu'un objet a été créé par une classe donnée |
 | Interface | Contrat sur la forme d'un objet, effacé à la compilation |
 | Lecture seule | Attribut marqué `readonly`, fixé à la création de l'objet |
 | Loader | Module qui apprend à webpack à traiter un type de fichier (`ts-loader` pour `.ts`) |
+| Prédicat de type | Type de retour `param is Type` : si la fonction renvoie `true`, `param` est de ce type |
+| Resserrement | Réduction d'un type union à l'un de ses types après un test (`typeof`, `instanceof`, prédicat) |
 | Signature d'appel | `(paramètres): retour` dans une interface : décrit une fonction |
 | Signature d'index | `[propName: string]: type` : accepte des attributs non déclarés |
 | Signature de construction | `new(paramètres): type` dans une interface : décrit un constructeur |
