@@ -1,21 +1,21 @@
 // Tâche 5 : employés Director et Teacher, créés selon le salaire
 
 // Méthodes attendues d'un directeur
-interface DirectorInterface {
+export interface DirectorInterface {
   workFromHome(): string;
   getCoffeeBreak(): string;
   workDirectorTasks(): string;
 }
 
 // Méthodes attendues d'un enseignant
-interface TeacherInterface {
+export interface TeacherInterface {
   workFromHome(): string;
   getCoffeeBreak(): string;
   workTeacherTasks(): string;
 }
 
 // Classe Director qui respecte son interface
-class Director implements DirectorInterface {
+export class Director implements DirectorInterface {
   workFromHome(): string {
     return 'Working from home';
   }
@@ -30,7 +30,7 @@ class Director implements DirectorInterface {
 }
 
 // Classe Teacher qui respecte son interface
-class Teacher implements TeacherInterface {
+export class Teacher implements TeacherInterface {
   workFromHome(): string {
     return 'Cannot work from home';
   }
@@ -45,7 +45,7 @@ class Teacher implements TeacherInterface {
 }
 
 // Enseignant si le salaire est un nombre inférieur à 500, directeur sinon
-function createEmployee(salary: number | string): Director | Teacher {
+export function createEmployee(salary: number | string): Director | Teacher {
   if (typeof salary === 'number' && salary < 500) {
     return new Teacher();
   }
