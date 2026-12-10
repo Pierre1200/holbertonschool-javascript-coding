@@ -71,3 +71,4 @@ la page.
 | 8 | `task_3/js/interface.ts`, `task_3/js/crud.d.ts`, `task_3/js/main.ts` | Fichier de déclaration de `crud.js`, directive triple barre oblique |
 | 9 | `task_4/js/subjects/*.ts` | Espace de noms `Subjects`, fusion de déclarations de `Teacher`, classes `Cpp`, `React` et `Java` |
 | 10 | `task_4/js/main.ts` | Constantes `cpp`, `java`, `react` et `cTeacher` exportées, appel des méthodes de chaque matière |
+| 11 | `task_5/js/main.ts` | Interfaces `MajorCredits` et `MinorCredits` marquées, fonctions `sumMajorCredits` et `sumMinorCredits` |

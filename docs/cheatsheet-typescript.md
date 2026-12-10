@@ -256,6 +256,30 @@ namespace Subjects {
 - *Pourquoi `!this.teacher.experienceTeachingC` ?* La condition est vraie si l'attribut est absent ou vaut 0.
 - *Comment utiliser l'espace de noms depuis `main.ts` ?* Directives `/// <reference …>` vers ses fichiers, puis le préfixe : `new Subjects.Cpp()`, type `Subjects.Teacher`.
 
+## Convention de marque et typage nominal
+
+**En bref.** TypeScript compare les types par leur forme (typage structurel) : deux interfaces de même forme sont interchangeables. Une propriété de marque, de type littéral différent dans chaque interface, rend les formes distinctes et imite un typage nominal (par le nom).
+
+```typescript
+export interface MajorCredits {
+  credits: number;
+  brand: 'major';                  // marque : seule valeur admise
+}
+export interface MinorCredits {
+  credits: number;
+  brand: 'minor';                  // marque différente : types incompatibles
+}
+export function sumMajorCredits(subject1: MajorCredits, subject2: MajorCredits): MajorCredits {
+  return { credits: subject1.credits + subject2.credits, brand: 'major' }; // nouvel objet marqué
+}
+```
+
+**Quand s'en servir.** Pour empêcher le mélange de valeurs de même forme mais de sens différent : identifiants, unités, montants.
+
+- *Sans marque, que se passerait-il ?* `sumMajorCredits` accepterait des `MinorCredits` sans erreur, puisque les deux formes seraient identiques.
+- *Quelle erreur avec la marque ?* `TS2345` : le type `'minor'` n'est pas assignable à `'major'`.
+- *La marque coûte-t-elle à l'exécution ?* Ici oui, c'est une vraie propriété de l'objet ; elle sert d'abord au compilateur.
+
 ## TypeScript et le DOM
 
 **En bref.** TypeScript fournit un type pour chaque élément HTML. `createElement('table')` renvoie un `HTMLTableElement`, ce qui donne accès à ses méthodes propres (`insertRow`).
@@ -316,6 +340,7 @@ new ForkTsCheckerWebpackPlugin()       // vérifie les types en parallèle, affi
 | Interface | Contrat sur la forme d'un objet, effacé à la compilation |
 | Lecture seule | Attribut marqué `readonly`, fixé à la création de l'objet |
 | Loader | Module qui apprend à webpack à traiter un type de fichier (`ts-loader` pour `.ts`) |
+| Marque | Propriété de type littéral qui rend une interface unique (`brand: 'major'`) |
 | Mutateur | Méthode qui modifie un attribut de l'objet (`setTeacher`) |
 | Prédicat de type | Type de retour `param is Type` : si la fonction renvoie `true`, `param` est de ce type |
 | Resserrement | Réduction d'un type union à l'un de ses types après un test (`typeof`, `instanceof`, prédicat) |
@@ -323,6 +348,8 @@ new ForkTsCheckerWebpackPlugin()       // vérifie les types en parallèle, affi
 | Signature d'index | `[propName: string]: type` : accepte des attributs non déclarés |
 | Signature de construction | `new(paramètres): type` dans une interface : décrit un constructeur |
 | Transpiler | Traduire un langage en un autre de même niveau, ici TypeScript en JavaScript |
+| Typage nominal | Compatibilité des types décidée par leur nom, imitée en TypeScript par une marque |
+| Typage structurel | Compatibilité des types décidée par leur forme ; mode natif de TypeScript |
 | Type littéral | Type qui n'accepte qu'une valeur précise, comme `'Math'` |
 | Type union | Type qui accepte l'un ou l'autre de plusieurs types, séparés par une barre verticale |
 | `typeof` | Opérateur qui renvoie le type d'une valeur à l'exécution, sous forme de texte |
