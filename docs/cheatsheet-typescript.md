@@ -158,15 +158,15 @@ function createEmployee(salary: number | string): Director | Teacher { // union 
 **En bref.** Un prédicat de type est un type de retour de la forme `param is Type`. La fonction renvoie un booléen, et si elle renvoie `true`, TypeScript considère que `param` est de ce type : il resserre l'union. `instanceof` vérifie à l'exécution qu'un objet a été créé par une classe.
 
 ```typescript
-function isDirector(employee: Director | Teacher): employee is Director { // prédicat à la place de boolean
+function isDirector(employee: DirectorInterface | TeacherInterface): employee is Director { // prédicat
   return employee instanceof Director;                                   // test réel à l'exécution
 }
 
-function executeWork(employee: Director | Teacher): string {
+function executeWork(employee: DirectorInterface | TeacherInterface): string { // interfaces en paramètre
   if (isDirector(employee)) {
     return employee.workDirectorTasks(); // ici, employee est un Director
   }
-  return employee.workTeacherTasks();    // ici, il ne reste que Teacher
+  return employee.workTeacherTasks();    // ici, il ne reste que TeacherInterface
 }
 ```
 
@@ -174,6 +174,7 @@ function executeWork(employee: Director | Teacher): string {
 
 - *Pourquoi pas un simple `boolean` en retour ?* TypeScript ne resserre pas le type : `workDirectorTasks()` reste refusé sur `Director | Teacher` (TS2339).
 - *Que vaut `isDirector(...)` à l'exécution ?* Un simple `true` ou `false` : le prédicat n'existe qu'à la compilation.
+- *Pourquoi le `else` connaît-il `workTeacherTasks()` ?* Le typage est structurel : `DirectorInterface` a les mêmes méthodes que `Director`, donc un `false` l'écarte aussi et il ne reste que `TeacherInterface`.
 - *Quelle différence entre `typeof` et `instanceof` ?* `typeof` donne le type primitif (`'number'`, `'string'`) ; `instanceof` teste la classe d'un objet.
 
 ## TypeScript et le DOM
