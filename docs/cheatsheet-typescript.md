@@ -1,6 +1,12 @@
-# TypeScript — aide-mémoire
+# TypeScript — fiche
+
+Une section par notion du projet : ce que c'est, la syntaxe tirée des
+tâches, quand s'en servir, et les questions qu'on peut te poser. Le cours
+complet est dans `docs/course-typescript.md`.
 
 ## Commandes
+
+Depuis `TypeScript/task_N/`, sauf mention contraire.
 
 | Commande | Effet |
 | --- | --- |
@@ -9,8 +15,44 @@
 | `npm run start-dev` | Serveur de développement : construit, vérifie les types, ouvre la page |
 | `npm run build` | Construit `dist/bundle.js` et `dist/index.html` une fois |
 | `npx eslint js/main.ts` | Analyse le fichier avec les règles de `.eslintrc.js` |
+| `npx tsc -p .` | Compile les fichiers `.ts` du dossier dans `dist/` (tâches 9 et 10, sans webpack) |
+| `python3 ../holbertonschool-web_back_end/scripts/build-cheatsheet-pdf.py "$PWD/docs/cheatsheet-typescript.md"` | Régénère la fiche en PDF, depuis la racine du dépôt |
 
-## Types de base et annotations
+## Vue d'ensemble des tâches
+
+| Tâche | Fichier | Instruction clé |
+| --- | --- | --- |
+| 0 | `task_0/js/main.ts` | `const studentsList: Array<Student>` et `tbody.insertRow()` |
+| 1 | `task_1/js/main.ts` | `readonly firstName`, `yearsOfExperience?`, `[propName: string]: any` |
+| 2 | `task_1/js/main.ts` | `interface Directors extends Teacher` |
+| 3 | `task_1/js/main.ts` | `(firstName: string, lastName: string): string;` |
+| 4 | `task_1/js/main.ts` | `new(firstName: string, lastName: string): StudentClassInterface;` |
+| 5 | `task_2/js/main.ts` | `typeof salary === 'number' && salary < 500` |
+| 6 | `task_2/js/main.ts` | `employee is Director` |
+| 7 | `task_2/js/main.ts` | `type Subjects`, union des littéraux `'Math'` et `'History'` |
+| 8 | `task_3/js/crud.d.ts`, `task_3/js/main.ts` | `export declare function insertRow(row: RowElement): number;` |
+| 9 | `task_4/js/subjects/*.ts` | `namespace Subjects { export interface Teacher { … } }` |
+| 10 | `task_4/js/main.ts` | `export const cpp: Subjects.Cpp = new Subjects.Cpp();` |
+| 11 | `task_5/js/main.ts` | `brand: 'major';` |
+
+## Correspondances TypeScript et JavaScript
+
+Les types sont effacés : voici ce que `tsc` produit en ES5 pour chaque écriture.
+
+| Écriture TypeScript | JavaScript produit (ES5) |
+| --- | --- |
+| `interface Student { … }`, `type Kind = …` | Rien |
+| `const s: Student = { firstName: 'Ada' };` | `var s = { firstName: 'Ada' };` |
+| Gabarit de texte `${firstName.charAt(0)}. ${lastName}` | `firstName.charAt(0) + ". " + lastName` |
+| `(a: string): string => …` | `function (a) { return …; }` |
+| `class C { m() { … } }` | `function C() {}` et `C.prototype.m = function () { … }` |
+| `{ ...row, age: 23 }` | `__assign(__assign({}, row), { age: 23 })` |
+| `import * as CRUD from './crud.js';` | `var CRUD = require("./crud.js");` (module `commonjs`) |
+| `namespace Subjects { export class Cpp {} }` | Objet `Subjects` rempli par une fonction exécutée aussitôt : `Subjects.Cpp = Cpp;` |
+| `export declare function …` (`.d.ts`) | Aucun fichier |
+| `readonly firstName` | Rien : l'affectation reste possible à l'exécution |
+
+## 1. Types de base et annotations — tâche 0
 
 **En bref.** Une annotation `nom: type` fixe le type d'une variable, d'un paramètre ou d'un retour. Sans annotation, TypeScript déduit le type de la valeur (inférence). Le compilateur refuse toute valeur du mauvais type.
 
@@ -18,8 +60,6 @@
 const studentsList: Array<Student> = [student1, student2]; // tableau de Student, forme générique
 (student: Student): void => { ... }                        // paramètre typé, ne renvoie rien
 ```
-
-`Array<Student>` et `Student[]` désignent le même type.
 
 Types de base : `string`, `number`, `boolean`, `void` (aucun retour), `any` (aucune vérification), `null`, `undefined`.
 
@@ -29,7 +69,7 @@ Types de base : `string`, `number`, `boolean`, `void` (aucun retour), `any` (auc
 - *Que fait `noImplicitAny` ?* Il interdit le type `any` deviné en silence : `function double(n)` est refusé (TS7006) tant que `n` n'a pas de type.
 - *Pourquoi éviter `any` ?* Il désactive toute vérification sur la variable : on perd l'intérêt de TypeScript.
 
-## Interfaces
+## 2. Interfaces — tâche 0
 
 **En bref.** Une interface décrit la forme d'un objet : noms et types de ses propriétés. Elle n'existe qu'à la compilation et ne produit aucun JavaScript.
 
@@ -47,7 +87,7 @@ const student1: Student = { firstName: 'Ada', age: 36 }; // objet vérifié cont
 - *Que devient l'interface dans le JavaScript produit ?* Rien : `const s: Student = { firstName: 'Ada' }` devient `var s = { firstName: 'Ada' };`.
 - *Interface ou `type` ?* Les deux décrivent un objet. Une interface déclarée deux fois fusionne ses champs ; un `type` déclaré deux fois est une erreur (TS2300).
 
-## Attributs en lecture seule, facultatifs et libres
+## 3. Attributs en lecture seule, facultatifs et libres — tâche 1
 
 **En bref.** Dans une interface, `readonly` fige un attribut après la création de l'objet, `?` rend un attribut facultatif, et une signature d'index accepte des attributs non déclarés.
 
@@ -66,7 +106,7 @@ interface Teacher {
 - *Obligatoire veut-il dire non modifiable ?* Non : `teacher3.location = 'Paris'` est accepté. Seul `readonly` interdit la modification.
 - *Pourquoi `[propName: string]: any` et pas `string` ?* Tous les attributs nommés doivent être compatibles avec le type de l'index : avec `string`, `fullTimeEmployee` (booléen) est refusé (TS2411).
 
-## Héritage d'interface avec `extends`
+## 4. Héritage d'interface avec `extends` — tâche 2
 
 **En bref.** `extends` crée une interface qui reprend tous les attributs d'une autre, avec leurs règles (`readonly`, `?`, signature d'index), et en ajoute.
 
@@ -81,7 +121,7 @@ interface Directors extends Teacher {  // tout Teacher, plus ce qui suit
 - *Les règles de l'interface parente s'appliquent-elles ?* Oui : un `Directors` sans `location` est refusé (TS2741), et `firstName` reste `readonly` (TS2540).
 - *Un `Directors` peut-il être utilisé comme un `Teacher` ?* Oui : `const asTeacher: Teacher = director1` est accepté, il a tout ce qu'un `Teacher` exige.
 
-## Typer une fonction
+## 5. Typer une fonction — tâche 3
 
 **En bref.** Une fonction se type par ses paramètres et son retour. Une interface peut décrire une fonction grâce à une signature d'appel : paramètres entre parenthèses, type de retour après `:`.
 
@@ -100,7 +140,7 @@ const printTeacher: printTeacherFunction =        // la fonction doit respecter 
 - *Faut-il répéter les types des paramètres ?* Non : avec l'interface, `(a, b) => a + b` est accepté, les types en sont déduits.
 - *Que devient le gabarit de texte en ES5 ?* Une concaténation : `firstName.charAt(0) + ". " + lastName`.
 
-## Classes et interfaces
+## 6. Classes et interfaces — tâche 4
 
 **En bref.** Une classe est un modèle d'objets : propriétés, constructeur, méthodes. `implements` l'oblige à respecter une interface. Le constructeur se décrit à part, par une signature de construction `new(...)`.
 
@@ -133,7 +173,7 @@ L'expression de classe (`const … = class …`) crée la classe et la vérifie 
 - *Que se passe-t-il si la classe oublie une méthode ?* Erreur TS2420 : la classe n'implémente pas correctement l'interface.
 - *Que devient une classe en ES5 ?* Une fonction constructeur ; chaque méthode est placée sur son `prototype` et partagée par toutes les instances.
 
-## Types union et `typeof`
+## 7. Types union et `typeof` — tâche 5
 
 **En bref.** `A | B` accepte une valeur de type A ou de type B. Sur une valeur de type union, seuls les membres communs aux deux types sont utilisables. `typeof` donne le type d'une valeur à l'exécution (`'number'`, `'string'`…).
 
@@ -152,7 +192,7 @@ function createEmployee(salary: number | string): Director | Teacher { // union 
 - *Pourquoi tester `typeof` avant `< 500` ?* JavaScript convertit un texte en nombre pour comparer : `'200' < 500` vaut `true`, alors qu'un salaire en texte doit donner un `Director`.
 - *Que se passe-t-il avec un argument d'un autre type ?* Refusé : `createEmployee(true)` donne TS2345.
 
-## Prédicats de type
+## 8. Prédicats de type — tâche 6
 
 **En bref.** Un prédicat de type est un type de retour de la forme `param is Type`. La fonction renvoie un booléen, et si elle renvoie `true`, TypeScript considère que `param` est de ce type : il resserre l'union. `instanceof` vérifie à l'exécution qu'un objet a été créé par une classe.
 
@@ -178,7 +218,7 @@ function executeWork(employee: DirectorInterface | TeacherInterface): string { /
 - *Pourquoi afficher et renvoyer ?* L'exemple de l'énoncé appelle `executeWork(...)` sans `console.log` et montre un affichage : la fonction affiche elle-même, et renvoie aussi la valeur pour qu'on puisse la tester.
 - *Quelle différence entre `typeof` et `instanceof` ?* `typeof` donne le type primitif (`'number'`, `'string'`) ; `instanceof` teste la classe d'un objet.
 
-## Types littéraux de chaîne
+## 9. Types littéraux de chaîne — tâche 7
 
 **En bref.** Un type littéral n'accepte qu'une valeur précise (`'Math'`). Réunis par une union, ils forment une liste fermée de valeurs permises. `type` donne un nom (un alias) à ce type ; il est effacé à la compilation.
 
@@ -199,7 +239,42 @@ function teachClass(todayClass: Subjects): string {
 - *Pourquoi un seul `if` suffit-il ?* Si la valeur n'est pas `'Math'`, TypeScript sait qu'il ne reste que `'History'`.
 - *Que reste-t-il de `Subjects` dans le JavaScript produit ?* Rien : comme une interface, l'alias n'existe qu'à la compilation.
 
-## Fichiers de déclaration (`.d.ts`)
+## 10. Types génériques — tâche 0
+
+**En bref.** Un type générique prend un autre type en paramètre, entre chevrons. `Array<Student>` est un tableau de `Student`. Une fonction générique reçoit un type `T`, déduit à l'appel, qui relie l'entrée et la sortie.
+
+```typescript
+const studentsList: Array<Student> = [student1, student2]; // même type que Student[]
+function first<T>(list: T[]): T {                          // T : type des éléments
+  return list[0];
+}
+const n: number = first([1, 2]);                           // T vaut number
+```
+
+**Quand s'en servir.** Pour un conteneur ou une fonction qui marche avec n'importe quel type, sans perdre ce type en route.
+
+- *Pourquoi pas `any` ?* `first` renverrait `any` : `const s: string = first([1, 2])` passerait, alors qu'avec `T` c'est une erreur (TS2322).
+- *`Array<Student>` ou `Student[]` ?* Deux écritures du même type ; l'un s'affecte à l'autre sans erreur.
+
+## 11. TypeScript et le DOM — tâche 0
+
+**En bref.** TypeScript fournit un type pour chaque élément HTML. `createElement('table')` renvoie un `HTMLTableElement`, ce qui donne accès à ses méthodes propres (`insertRow`).
+
+```typescript
+const table: HTMLTableElement = document.createElement('table');     // élément <table> en mémoire
+const row: HTMLTableRowElement = tbody.insertRow();                  // ajoute un <tr> et le renvoie
+const nameCell: HTMLTableCellElement = row.insertCell();             // ajoute un <td> et le renvoie
+nameCell.textContent = student.firstName;                            // texte brut, jamais interprété en HTML
+document.body.appendChild(table);                                    // insère le tableau dans la page
+```
+
+**Quand s'en servir.** Pour construire une page en JavaScript sans bibliothèque (« Vanilla JavaScript »).
+
+- *D'où viennent les types `HTMLTableElement` et suivants ?* De la bibliothèque `dom` livrée avec TypeScript, chargée par défaut pour une cible `es5`.
+- *Pourquoi `textContent` plutôt que `innerHTML` ?* `innerHTML` interprète le texte comme du HTML : une donnée contenant une balise `<script>` pourrait s'exécuter.
+- *Comment typer un élément récupéré par `getElementById` ?* Par une assertion : `document.getElementById('name') as HTMLInputElement`.
+
+## 12. Fichiers de déclaration (`.d.ts`) — tâche 8
 
 **En bref.** Un fichier `.d.ts` ne contient que des types, sans code exécutable : il décrit une bibliothèque écrite en JavaScript. Il est ambiant : il décrit du code qui existe ailleurs. Importer `./crud.js` fait lire `crud.d.ts`, placé à côté. La directive triple barre oblique inclut un fichier de déclaration à la compilation.
 
@@ -221,7 +296,7 @@ const updatedRow: RowElement = { ...row, age: 23 }; // copie de row, plus age
 - *Pourquoi ESLint signale-t-il la directive ?* C'est l'ancienne méthode ; l'`import` suffit aujourd'hui. On la désactive sur la seule ligne imposée par l'énoncé.
 - *Que fait `{ ...row, age: 23 }` ?* Il crée un nouvel objet avec tous les champs de `row`, plus `age` ; `row` n'est pas modifié.
 
-## Espaces de noms et fusion de déclarations
+## 13. Espaces de noms et fusion de déclarations — tâches 9 et 10
 
 **En bref.** `namespace` regroupe des déclarations sous un nom commun ; seuls les éléments `export` sont visibles au-dehors (`Subjects.Cpp`). Un espace de noms peut s'étendre sur plusieurs fichiers, reliés par `/// <reference path="..." />`. Deux interfaces de même nom dans le même espace de noms fusionnent en une seule.
 
@@ -256,7 +331,7 @@ namespace Subjects {
 - *Pourquoi `!this.teacher.experienceTeachingC` ?* La condition est vraie si l'attribut est absent ou vaut 0.
 - *Comment utiliser l'espace de noms depuis `main.ts` ?* Directives `/// <reference …>` vers ses fichiers, puis le préfixe : `new Subjects.Cpp()`, type `Subjects.Teacher`.
 
-## Convention de marque et typage nominal
+## 14. Convention de marque et typage nominal — tâche 11
 
 **En bref.** TypeScript compare les types par leur forme (typage structurel) : deux interfaces de même forme sont interchangeables. Une propriété de marque, de type littéral différent dans chaque interface, rend les formes distinctes et imite un typage nominal (par le nom).
 
@@ -280,25 +355,7 @@ export function sumMajorCredits(subject1: MajorCredits, subject2: MajorCredits):
 - *Quelle erreur avec la marque ?* `TS2345` : le type `'minor'` n'est pas assignable à `'major'`.
 - *La marque coûte-t-elle à l'exécution ?* Ici oui, c'est une vraie propriété de l'objet ; elle sert d'abord au compilateur.
 
-## TypeScript et le DOM
-
-**En bref.** TypeScript fournit un type pour chaque élément HTML. `createElement('table')` renvoie un `HTMLTableElement`, ce qui donne accès à ses méthodes propres (`insertRow`).
-
-```typescript
-const table: HTMLTableElement = document.createElement('table');     // élément <table> en mémoire
-const row: HTMLTableRowElement = tbody.insertRow();                  // ajoute un <tr> et le renvoie
-const nameCell: HTMLTableCellElement = row.insertCell();             // ajoute un <td> et le renvoie
-nameCell.textContent = student.firstName;                            // texte brut, jamais interprété en HTML
-document.body.appendChild(table);                                    // insère le tableau dans la page
-```
-
-**Quand s'en servir.** Pour construire une page en JavaScript sans bibliothèque (« Vanilla JavaScript »).
-
-- *D'où viennent les types `HTMLTableElement` et suivants ?* De la bibliothèque `dom` livrée avec TypeScript, chargée par défaut pour une cible `es5`.
-- *Pourquoi `textContent` plutôt que `innerHTML` ?* `innerHTML` interprète le texte comme du HTML : une donnée contenant une balise `<script>` pourrait s'exécuter.
-- *Comment typer un élément récupéré par `getElementById` ?* Par une assertion : `document.getElementById('name') as HTMLInputElement`.
-
-## Construction avec webpack
+## 15. Construction avec webpack — toutes les tâches
 
 **En bref.** webpack part de `js/main.ts`, le fait traduire par `ts-loader`, et produit `dist/bundle.js` et `dist/index.html`. La vérification des types tourne à part, dans `fork-ts-checker-webpack-plugin`.
 
@@ -319,8 +376,10 @@ new ForkTsCheckerWebpackPlugin()       // vérifie les types en parallèle, affi
 | Terme | Définition |
 | --- | --- |
 | Alias de type | Nom donné à un type avec `type`, effacé à la compilation |
+| Ambiant | Se dit d'une déclaration (`declare`) qui décrit du code existant ailleurs |
 | Annotation | Type écrit après `:` sur une variable, un paramètre ou un retour |
 | `any` | Type qui désactive toute vérification |
+| Assertion de type | `valeur as Type` : impose un type au compilateur, sans vérification |
 | Attribut facultatif | Attribut marqué `?`, qui peut être absent de l'objet |
 | Bundler | Outil qui assemble un fichier d'entrée et ses imports en un seul fichier (webpack) |
 | Classe | Modèle d'objets : propriétés, constructeur et méthodes |
@@ -350,6 +409,7 @@ new ForkTsCheckerWebpackPlugin()       // vérifie les types en parallèle, affi
 | Transpiler | Traduire un langage en un autre de même niveau, ici TypeScript en JavaScript |
 | Typage nominal | Compatibilité des types décidée par leur nom, imitée en TypeScript par une marque |
 | Typage structurel | Compatibilité des types décidée par leur forme ; mode natif de TypeScript |
+| Type générique | Type paramétré par un autre type, entre chevrons (`Array<Student>`) |
 | Type littéral | Type qui n'accepte qu'une valeur précise, comme `'Math'` |
 | Type union | Type qui accepte l'un ou l'autre de plusieurs types, séparés par une barre verticale |
 | `typeof` | Opérateur qui renvoie le type d'une valeur à l'exécution, sous forme de texte |
