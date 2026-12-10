@@ -1,11 +1,13 @@
 # Variables d'environnement réelles (secrets)
 .env
 
-# Dépendances Node installées par npm
-node_modules/
+# Dépendances Node installées par npm, sauf celles de task_2,
+# versionnées pour le correcteur (voir docs/decisions.md)
+/TypeScript/task_*/node_modules/
+!/TypeScript/task_2/node_modules/
 
 # Résultat de la construction webpack
-dist/
+/TypeScript/task_*/dist/
 
 # Exports binaires des fiches, régénérés depuis leur source Markdown
 docs/*.pdf
