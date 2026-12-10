@@ -47,21 +47,6 @@ de développement :
 rm -rf node_modules/fsevents
 ```
 
-### Cas de `task_2`
-
-`task_2/node_modules/` est versionné : il a été construit sous Linux par npm 6
-(image Docker `node:14`), pour que le `npm install` du correcteur n'ait rien à
-télécharger. Rien à installer dans ce dossier, et surtout pas `npm ci` ni
-`npm install` avec npm 10, qui réécriraient `node_modules/` et
-`package-lock.json`. Pour le reconstruire :
-
-```bash
-cd TypeScript/task_2 && docker run --rm -v "$PWD":/app -w /app node:14 npm install
-```
-
-ESLint n'y est pas installé (npm 6 n'installe pas les dépendances « pairs ») :
-l'analyse se fait avec celui de `task_1`.
-
 ## Lancement
 
 ```bash
