@@ -2,13 +2,13 @@
 /// <reference path="./crud.d.ts" />
 
 // Tâche 8 : utilisation de crud.js, typée par sa déclaration crud.d.ts
-import { RowID, RowElement } from './interface';
-import * as CRUD from './crud.js';
+import { RowID, RowElement } from "./interface";
+import * as CRUD from "./crud.js";
 
 // Ligne à insérer
 const row: RowElement = {
-  firstName: 'Guillaume',
-  lastName: 'Salva',
+  firstName: "Guillaume",
+  lastName: "Salva",
 };
 
 // Insertion, qui renvoie l'identifiant de la nouvelle ligne
